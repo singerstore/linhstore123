@@ -1,1 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Vui lòng chờ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f6f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at 50% 0%, #e8edff 0, transparent 56%), #f6f7fb;
+    }
+
+    main {
+      width: min(100%, 440px);
+      padding: 52px 32px 44px;
+      text-align: center;
+      background: rgb(255 255 255 / 90%);
+      border: 1px solid #e8eaf1;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgb(33 46 84 / 9%);
+    }
+
+    .spinner {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 28px;
+      border: 5px solid #e8eaff;
+      border-top-color: #5366e8;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 5vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.35;
+    }
+
+    #countdown {
+      min-height: 30px;
+      margin: 12px 0 0;
+      color: #64708a;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #continue-button {
+      margin-top: 26px;
+      padding: 13px 30px;
+      border: 0;
+      border-radius: 12px;
+      background: #5366e8;
+      color: #fff;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgb(83 102 232 / 25%);
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    #continue-button:hover { background: #4355d2; transform: translateY(-1px); }
+    #continue-button:focus-visible { outline: 3px solid #aeb8ff; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>Vui lòng chờ trong giây lát</h1>
+    <p id="countdown" role="status" aria-live="polite">5 s...</p>
+    <button id="continue-button" type="button" hidden>Tiếp tục</button>
+  </main>
+
+  <script>
+    (() => {
+      const countdown = document.getElementById('countdown');
+      const continueButton = document.getElementById('continue-button');
+      const destination = 'https://vnd886.com/?cid=4077852';
+      let secondsLeft = 5;
+
+      const timer = window.setInterval(() => {
+        secondsLeft -= 1;
+
+        if (secondsLeft > 0) {
+          countdown.textContent = `${secondsLeft} s...`;
+          return;
+        }
+
+        window.clearInterval(timer);
+        countdown.textContent = 'Đã sẵn sàng';
+        continueButton.hidden = false;
+      }, 1000);
+
+      continueButton.addEventListener('click', () => {
+        window.location.href = destination;
+      });
+    })();
+  </script>
+</body>
+</html>
